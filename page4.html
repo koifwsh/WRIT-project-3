@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>The Future of Pathology</title>
+        <link rel="stylesheet" href="newstyle.css">
+        <script src="newscript.js" defer></script>
+    </head>
+    <body>
+         <div class="menu">
+            <button onclick="fadeAndNavigate('1startpage.html')">Home</button>
+            <button onclick="toggleDialogueHistory()">Dialogue History</button>
+        </div>
+        
+        <!-- Dialogue History Modal -->
+        <div id="dialogueHistoryBackdrop" class="dialogue-history-backdrop" onclick="toggleDialogueHistory()"></div>
+        <div id="dialogueHistoryModal" class="dialogue-history-modal">
+            <div class="dialogue-history-header">
+                <h2>Dialogue History</h2>
+                <button class="close-btn" onclick="toggleDialogueHistory()">×</button>
+            </div>
+            <div id="dialogueHistoryContent" class="dialogue-history-content">
+                <!-- Dynamically populated by JavaScript -->
+            </div>
+        </div>
+
+        <div class="phone" id="phone">
+            <img src="images/phone.png" alt="Phone">
+            <div class="phonescreen" id="phonescreen">
+                <h2>WCCO CBS Minnesota</h2>
+                <h3>Mayo Clinic uses AI to Diagnose Pancreatic Cancer, Leads to Better Patient Outcomes</h3>
+                <hr>
+                <p>As more hospitals implement AI in diagnostics, cancer abnormalities are frequently being spotted months before its development with significantly higher accuracy than a human.</p>
+                <p>Pancreatic cancer is the 11th most common cancer and 3rd deadliest in the U.S., though 50% of patients are diagnosed at stage 4 when treatment options are limited. With the implementation of AI in diagnostics, early detection rates have improved significantly, as the AI can detect cancer with an average of 438 days earlier than it would normally be diagnosed by humans and other medical diagnostic machines.</p>
+                <p>In this exclusive news clip, Esme Murphy speaks with Dr. Matthew Callstrom, the director of AI strategy at the Mayo Clinic, about this extraordinary breakthrough and what it means for future patients.</p>
+                <p>Video length: 9:36</p>
+                <iframe width="225" height="150" allow="fullscreen"
+                    src="https://www.youtube.com/embed/cx_CKLb8Yl4">
+                </iframe>
+                <p>"What we did is we took CT scans of patients that were diagnosed late like you just described, and went back in time and had CTS from those same patients earlier...in advance of their diagnosis, trained a model on those CT scans, and now find that we can identify those cancers at a much higher sensitivity than we do just trying to read the studies by ourselves with the naked eye," says Callstrom.</p>
+                <p>"All of these have a human in the loop. What they're doing is helping us do our jobs better."</p>
+                <p>Learn more about it at <a href="https://www.cbsnews.com/minnesota/news/mayo-clinic-uses-ai-to-achieve-breakthrough-in-diagnosing-cancers/">WCCO CBS Minnesota</a>.</p>
+            </div>
+        </div>
+        <div class="buttons">
+            <button onclick="fadeAndNavigate('page3.html')">Previous</button>
+            <button onclick="fadeAndNavigate('page5.html')">(Put Down Your Phone)</button>
+        </div>
+    </body>
+</html>

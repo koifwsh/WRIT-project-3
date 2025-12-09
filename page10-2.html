@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>The Future of Pathology</title>
+        <link rel="stylesheet" href="newstyle.css">
+        <script src="newscript.js" defer></script>
+    </head>
+    <body>
+        <div class="menu">
+            <button onclick="fadeAndNavigate('1startpage.html')">Home</button>
+            <button onclick="toggleDialogueHistory()">Dialogue History</button>
+        </div>
+        
+        <!-- Dialogue History Modal -->
+        <div id="dialogueHistoryBackdrop" class="dialogue-history-backdrop" onclick="toggleDialogueHistory()"></div>
+        <div id="dialogueHistoryModal" class="dialogue-history-modal">
+            <div class="dialogue-history-header">
+                <h2>Dialogue History</h2>
+                <button class="close-btn" onclick="toggleDialogueHistory()">×</button>
+            </div>
+            <div id="dialogueHistoryContent" class="dialogue-history-content">
+                <!-- Dynamically populated by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="image">
+            <img src="images/citystreet.gif" alt="City Street">
+            <div class="namebox">
+                <span class="name">Pathology Assistant</span>
+            </div>
+        </div>
+        <div class="dialoguebox" id="dialoguebox">
+            <span class="dialogue" style="--n:149">Oh, hey! It's good to see you so early. Have you seen the news lately? Looks like our hospital isn't the only one implementing AI in diagnostic pathology now.</span>
+            <div class="buttons">
+                <button onclick="fadeAndNavigate('page8.html')">Previous</button>
+                <button onclick="toggleChoiceModal()">(Make A Choice)</button>
+            </div>
+        </div>
+        
+        <!-- Choice Modal -->
+        <div id="choiceBackdrop" class="dialogue-history-backdrop" onclick="toggleChoiceModal()"></div>
+        <div id="choiceModal" class="dialogue-history-modal">
+            <div class="dialogue-history-header">
+                <h2>Make a Choice</h2>
+                <button class="close-btn" onclick="toggleChoiceModal()">×</button>
+            </div>
+            <div class="dialogue-history-content">
+                <div class="choice-buttons">
+                    <button onclick="fadeAndNavigate('page10-2a.html')">"What do you think about AI being more involved in our work?"</button>
+                    <button onclick="fadeAndNavigate('page10-3a.html')">"Do you have any concerns about AI in our field?"</button>
+                    <button onclick="fadeAndNavigate('page11.html')">End Conversation</button>
+                </div>
+            </div>
+        </div>
+        </div>
+    </body>
+</html>

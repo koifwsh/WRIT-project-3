@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>The Future of Pathology</title>
+        <link rel="stylesheet" href="newstyle.css">
+        <script src="newscript.js" defer></script>
+    </head>
+    <body>
+        <div class="menu">
+            <button onclick="fadeAndNavigate('1startpage.html')">Home</button>
+            <button onclick="toggleDialogueHistory()">Dialogue History</button>
+        </div>
+        
+        <!-- Dialogue History Modal -->
+        <div id="dialogueHistoryBackdrop" class="dialogue-history-backdrop" onclick="toggleDialogueHistory()"></div>
+        <div id="dialogueHistoryModal" class="dialogue-history-modal">
+            <div class="dialogue-history-header">
+                <h2>Dialogue History</h2>
+                <button class="close-btn" onclick="toggleDialogueHistory()">×</button>
+            </div>
+            <div id="dialogueHistoryContent" class="dialogue-history-content">
+                <!-- Dynamically populated by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="image">
+            <img src="images/lab_placeholder.jpg" alt="Hospital Laboratory">
+        </div>
+        <div class="dialoguebox" id="dialoguebox">
+            <span class="dialogue" style="--n:160">As you walk into the hospital, you're greeted by the receptionists and your assistant who is ready to help you start your day.</span>
+            <div class="buttons">
+                <button onclick="fadeAndNavigate('page14-1.html')">Restart Conversation</button>
+                <button onclick="toggleChoiceModal()">(Make A Choice)</button>
+            </div>
+        </div>
+        
+        <!-- Choice Modal -->
+        <div id="choiceBackdrop" class="dialogue-history-backdrop" onclick="toggleChoiceModal()"></div>
+        <div id="choiceModal" class="dialogue-history-modal">
+            <div class="dialogue-history-header">
+                <h2>Make a Choice</h2>
+                <button class="close-btn" onclick="toggleChoiceModal()">×</button>
+            </div>
+            <div class="dialogue-history-content">
+                <div class="choice-buttons">
+                    <button onclick="fadeAndNavigate('page10-1.html')">Talk to your assistant</button>
+                    <button onclick="fadeAndNavigate('page17.html')">Go to work</button>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

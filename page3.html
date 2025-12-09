@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>The Future of Pathology</title>
+        <link rel="stylesheet" href="newstyle.css">
+        <script src="newscript.js" defer></script>
+    </head>
+    <body>
+         <div class="menu">
+            <button onclick="fadeAndNavigate('1startpage.html')">Home</button>
+            <button onclick="toggleDialogueHistory()">Dialogue History</button>
+        </div>
+        
+        <!-- Dialogue History Modal -->
+        <div id="dialogueHistoryBackdrop" class="dialogue-history-backdrop" onclick="toggleDialogueHistory()"></div>
+        <div id="dialogueHistoryModal" class="dialogue-history-modal">
+            <div class="dialogue-history-header">
+                <h2>Dialogue History</h2>
+                <button class="close-btn" onclick="toggleDialogueHistory()">×</button>
+            </div>
+            <div id="dialogueHistoryContent" class="dialogue-history-content">
+                <!-- Dynamically populated by JavaScript -->
+            </div>
+        </div>
+
+        <div class="phone" id="phone">
+            <img src="images/phone.png" alt="Phone">
+            <div class="phonescreen" id="phonescreen">
+                <h2>Medical News Today</h2>
+                <h3>More Hospitals are Allowing the Use of AI in Pathology</h3>
+                <hr>
+                <p>Many hospitals are advocating for the use of Nuclei.io, a customizable AI tool for pathologists created by Stanford University in 2025. The tool, once a university project led by postdoc Zhi Huang created during the earliest days of AI, has now grown to a nationwide level.<br><br>Linked below is a video created by Stanford Medicine, featuring chair of pathology Thomas Montine, MD, PhD, and associate professor James Zhou, PhD, demonstrating Nuclei.io and its capabilities.</p>
+                <p>Video length: 6:10</p>
+                <iframe width="225" height="150" allow="fullscreen"
+                    src="https://www.youtube.com/embed/zSOws1-1x98?start=0">
+                </iframe>
+                <p>"We don't want a tool that replaces doctors, but something that collaborates well with doctors…We found that a pathologist assisted by the AI is much better than either the pathologist by themselves or the AI by itself," says Zhou.<br><br>"As we face a growing shortage of pathologists, AI tools that work in tandem with doctors have the potential to speed up some of the more tedious, time-consuming parts of our job," Montine adds.<br><br>Read more about it at <a href="https://med.stanford.edu/news/all-news/2024/06/digital-pathology.html">Stanford Medicine</a></p>
+            </div>
+        </div>
+        <div class="buttons">
+            <button onclick="fadeAndNavigate('page2.html')">Previous</button>
+            <button onclick="fadeAndNavigate('page4.html')">(Click Another Article)</button>
+        </div>
+    </body>
+</html>

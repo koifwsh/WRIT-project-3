@@ -1,0 +1,534 @@
+body {
+    background-image: url(images/city_bg4.jpg);
+    background-size: 110%;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center center;
+	margin: 0;
+    display: flex;
+    flex-direction: column; /* stack .image above .dialoguebox */
+    align-items: center;
+    justify-content: center; /* center content vertically on tall viewports */
+    min-height: 100vh; /* allow content to grow and avoid clipping */
+    padding-top: 20px; /* small top offset so elements aren't flush to the viewport edge */
+    padding-bottom: 100px; /* space for fixed menu at bottom */
+}
+
+
+.mainmenu {
+    width: 60%;
+    margin: 0 auto;
+    overflow: auto;
+    text-align: center;
+    padding: 20px;
+}
+
+.mainmenu h1 {
+    font-size: 45px;
+    margin-bottom: 50px;
+    font-family: Pixellari, serif;
+    color: white;
+}
+
+.mainmenu h3 {
+    font-size: 20px;
+    font-family: Pixellari, serif;
+    color: white;
+}
+
+.mainmenu p {
+    font-size: 16px;
+    font-family: Pixellari, serif;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.mainmenu button {
+    font-size: 20px;
+    font-family: Pixellari, serif;
+    margin-top: 20px;
+    transition: all 0.3s ease-in-out;
+}
+
+.mainmenu button:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+/* Menu at bottom with Home and Dialogue History buttons */
+.menu {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background-color: rgba(0, 0, 0, 0.7); /* semi-transparent dark background */
+    z-index: 4;
+}
+
+.menu button {
+    font-size: 16px;
+    font-family: Pixellari, serif;
+    padding: 8px 16px;
+    background-color: #333;
+    color: white;
+    border: 2px solid white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.menu button:hover {
+    background-color: #555;
+    transform: scale(1.05);
+}
+
+/* page 1 */
+
+.dialoguebox {
+    width: 800px;
+    margin: 0 auto auto auto;
+    /* let the box grow with its content and include padding in size calculations */
+    box-sizing: border-box;
+    overflow: visible; /* prevent scrollbars */
+    text-align: left;
+    padding: 40px 40px 0 40px;
+    background-color: white;
+    height: 200px; /* keeps a minimum height but allows expansion */
+}
+
+.image {
+    display: block;
+    width: 800px; /* default visual size */
+    height: auto;
+    margin: auto auto 0 auto; /* sit above the dialogue box with spacing */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain; /* if you use a CSS background-image */
+    position: relative; /* positioning context for .namebox */
+}
+/* If you place an <img> inside the .image wrapper, center and scale it */
+.image img {
+    display: block;
+    width: 800px; /* fixed width matching .dialoguebox */
+    height: auto; /* maintains aspect ratio */
+    margin: 0 auto;
+}
+
+.namebox {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 5;
+    background-color: rgb(139, 172, 213);
+    padding: 8px 12px;
+    border-radius: 0px 4px 0 0;
+}
+
+.name {
+    font-family: Pixellari, serif;
+    font-size: 18px;
+    color: #000000;
+    font-weight: bold;
+}
+
+.dialogue {
+  font-family: Pixellari, serif;
+  color:#0000;
+  background:
+    linear-gradient(-90deg,#000000 5px,#0000 0) 10px 0,
+    linear-gradient(#000000 0 0) 0 0;
+  background-size:calc(var(--n)*1ch) 200%;
+  -webkit-background-clip:padding-box,text;
+  background-clip:padding-box,text;
+  background-repeat:no-repeat;
+  animation: 
+    b .7s infinite steps(1),   
+    t calc(var(--n)*.015s) steps(var(--n)) forwards;
+}
+
+.buttons {
+    width: 500px;
+    margin-left: auto;
+    margin-right: auto; 
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    /* Center horizontally inside its container (dialoguebox) */
+    margin: 30px auto;
+    padding: 10px;
+}
+
+button {
+    font-size: 20px;
+    font-family: Pixellari, serif;
+    transition: all 0.3s ease-in-out;
+    margin-right: 20px;
+}
+
+button:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+/* phone */
+
+.phone {
+    position: relative; /* positioning context for .phonescreen */
+    display: inline-block;
+    width: 350px; /* visual size of the phone image - adjust as needed */
+    max-width: 90%;
+    margin: 16px auto 0 auto; /* keep space below so buttons are not covered */
+    z-index: 1;
+}
+
+.phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none; /* allow clicks to pass through the image itself */
+    margin-top: auto;
+}
+
+.phonescreen {
+    position: absolute;
+    /* these offsets assume the screen sits inset inside the phone image; tweak as needed */
+    top: 18%;
+    left: 10.5%;
+    right: 15%;
+    width: 78%;
+    height: 64%;
+    z-index: 2; /* above the phone image */
+    pointer-events: auto; /* allow interaction inside the screen */
+    overflow: auto;
+}
+
+.phonescreen h2 {
+    font-family: alagard, serif;
+    color: black;
+    margin: 10px;
+    text-align: center;
+}
+
+.phonescreen h3 {
+    font-family: pixellari, serif;
+    color: black;
+    margin: 10px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.phonescreen hr {
+    border: 0;
+    height: 1px;
+    background-color: black;
+    margin: 10px 0;
+}
+
+.phonescreen p {
+    font-family: pixellari, serif;
+    color: black;
+    margin: 18px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.phonescreen iframe {
+    display: block;
+    margin: 10px auto;
+    border: none;
+}
+
+.dialogue-history-content a {
+    margin-right: 10px;
+}
+
+/* ensure buttons remain clickable if layout overlap would otherwise occur */
+.buttons {
+    position: relative;
+    z-index: 3;
+}
+
+/* tests */
+
+/* Custom Fonts */
+
+@font-face {
+    font-family: 'Minecraft';
+    src: url('fonts/Minecraft.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Alagard';
+    src: url('fonts/Alagard.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Pixellari';
+    src: url('fonts/Pixellari.ttf') format('truetype');
+}
+
+/* Fade in animation on page load (apply only when body has .fade-in) */
+body.fade-in {
+    animation: fadeIn 0.5s ease-in forwards;
+}
+
+/* Fade out animation on navigation */
+body.fade-out {
+    animation: fadeOut 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* Typewriter Effect */
+
+@keyframes t{
+  from {background-size:0 200%}
+}
+@keyframes b{
+  50% {background-position:0 -100%,0 0}
+}
+
+/* Responsive background for smaller screens */
+@media (max-width: 768px) {
+    body {
+        background-size: cover; /* ensure full coverage on smaller screens */
+        background-attachment: scroll; /* allow scrolling if needed */
+    }
+    
+    .dialoguebox {
+        width: 90%;
+        max-width: 600px;
+        padding: 20px 20px 0 20px;
+    }
+    
+    .image {
+        width: 90%;
+        max-width: 600px;
+    }
+    
+    .buttons {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        background-size: cover;
+    }
+    
+    .dialoguebox {
+        width: 95%;
+        max-width: 100%;
+        padding: 15px 15px 0 15px;
+        height: auto;
+    }
+    
+    .image {
+        width: 95%;
+        max-width: 100%;
+    }
+    
+    .buttons {
+        width: 100%;
+        margin: 15px auto;
+        flex-wrap: wrap;
+    }
+    
+    button {
+        font-size: 16px;
+        margin-right: 10px;
+        margin-bottom: 8px;
+    }
+}
+
+/* Dialogue History Modal */
+
+.dialogue-history-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* darkened background */
+    z-index: 10;
+    cursor: pointer;
+}
+
+.dialogue-history-backdrop.active {
+    display: block;
+}
+
+.dialogue-history-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    z-index: 11;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.dialogue-history-modal.active {
+    display: flex;
+}
+
+.dialogue-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 2px solid #f0f0f0;
+    background-color: #f9f9f9;
+}
+
+.dialogue-history-header h2 {
+    margin: 0;
+    font-family: Pixellari, serif;
+    font-size: 24px;
+    color: #333;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+    color: #000;
+    transform: scale(1.1);
+}
+
+.dialogue-history-content {
+    padding: 20px;
+    overflow-y: auto;
+    font-family: Pixellari, serif;
+    color: #333;
+    flex: 1;
+}
+
+/* Show scrollbar on dialogue history content with custom styling */
+.dialogue-history-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.dialogue-history-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.dialogue-history-content::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.dialogue-history-content::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Firefox scrollbar */
+.dialogue-history-content {
+    scrollbar-width: thin;
+    scrollbar-color: #888 #f1f1f1;
+}
+
+/* Stack choice buttons vertically inside the choice modal */
+.choice-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+.choice-buttons button {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+}
+
+/* Dialogue history: collapsible parts */
+.dialogue-history-section {
+    margin-bottom: 12px;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #fff;
+}
+.part-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #f4f6f8;
+    cursor: pointer;
+    user-select: none;
+    font-weight: bold;
+}
+.part-header .meta {
+    font-size: 13px;
+    font-weight: normal;
+    color: #666;
+}
+.part-header::after {
+    content: '\25BC'; /* down caret */
+    transition: transform 0.2s ease;
+}
+.dialogue-history-section.collapsed .part-header::after {
+    transform: rotate(-90deg);
+}
+.part-entries {
+    padding: 12px 16px;
+    border-top: 1px solid #f0f0f0;
+}
+.part-entries p {
+    margin: 6px 0;
+}
+.dialogue-history-section.collapsed .part-entries {
+    display: none;
+}
+
+/* Styling for completed buttons */
+.choice-buttons button.done-button {
+    background-color: #5a5a5a;
+    color: #ddd;
+    opacity: 0.75;
+}
+
+.choice-buttons button.done-button:hover {
+    background-color: #6a6a6a;
+    color: #eee;
+}

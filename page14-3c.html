@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>The Future of Pathology</title>
+        <link rel="stylesheet" href="newstyle.css">
+        <script src="newscript.js" defer></script>
+    </head>
+    <body>
+        <div class="menu">
+            <button onclick="fadeAndNavigate('1startpage.html')">Home</button>
+            <button onclick="toggleDialogueHistory()">Dialogue History</button>
+        </div>
+        
+        <!-- Dialogue History Modal -->
+        <div id="dialogueHistoryBackdrop" class="dialogue-history-backdrop" onclick="toggleDialogueHistory()"></div>
+        <div id="dialogueHistoryModal" class="dialogue-history-modal">
+            <div class="dialogue-history-header">
+                <h2>Dialogue History</h2>
+                <button class="close-btn" onclick="toggleDialogueHistory()">×</button>
+            </div>
+            <div id="dialogueHistoryContent" class="dialogue-history-content">
+                <!-- Dynamically populated by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="image">
+            <img src="images/coffeeshop.png" alt="Coffee Shop">
+            <div class="namebox">
+                <span class="name">Your Friend</span>
+            </div>
+        </div>
+        <div class="dialoguebox" id="dialoguebox">
+            <span class="dialogue" style="--n:235">Nowadays people are just gonna have to learn how to adjust and work with AI as it grows. There’s no use refusing to work with it now, or you’ll be left behind as more companies are pushing for workers to incorporate it into their work.</span>
+            <div class="buttons">
+                <button onclick="fadeAndNavigate('page14-3b.html')">Previous</button>
+                <button onclick="toggleChoiceModal()">(Make A Choice)</button>
+            </div>
+        </div>
+        
+        <!-- Choice Modal -->
+        <div id="choiceBackdrop" class="dialogue-history-backdrop" onclick="toggleChoiceModal()"></div>
+        <div id="choiceModal" class="dialogue-history-modal">
+            <div class="dialogue-history-header">
+                <h2>Make a Choice</h2>
+                <button class="close-btn" onclick="toggleChoiceModal()">×</button>
+            </div>
+            <div class="dialogue-history-content">
+                <div class="choice-buttons">
+                    <button onclick="fadeAndNavigate('page14-2a.html')">"Do you also work with AI?"</button>
+                    <button onclick="fadeAndNavigate('page14-3a.html')">"What do you think about AI being more involved in our lives and work?"</button>
+                    <button onclick="fadeAndNavigate('page15.html')">End Conversation</button>
+                </div>
+            </div>
+        </div>
+        </div>
+    </body>
+</html>
